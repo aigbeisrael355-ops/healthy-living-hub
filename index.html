@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title id="siteTitle">Healthy Living Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════════ */
+:root {
+  --blue:#1E88E5; --blue-dark:#1565C0; --blue-pale:#E3F0FC;
+  --green:#43A047; --green-pale:#E8F5E9;
+  --teal:#26A69A;  --teal-pale:#E0F2F1;
+  --bg:#F8FAFC; --white:#FFFFFF;
+  --heading:#0F172A; --body:#475569; --muted:#94A3B8; --border:#E2E8F0;
+  --warn:#F59E0B;
+  --adm-bg:#0B1120; --adm-side:#111827; --adm-card:#1E293B;
+  --adm-border:#2D3748; --adm-text:#E2E8F0; --adm-muted:#64748B;
+  --r:10px; --rl:16px;
+  --sh:0 4px 20px rgba(15,23,42,.08);
+  --shl:0 12px 40px rgba(15,23,42,.12);
+  --fd:'Fraunces',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--body);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:var(--fb);border:none;background:none}
+input,textarea,select{font-family:var(--fb)}
+img{max-width:100%;display:block}
+
+/* ══════════════════════════════════════════
+   PAGE ROUTING
+══════════════════════════════════════════ */
+.page{display:none}
+.page.active{display:block}
+
+/* ══════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════ */
+.container{max-width:1140px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:var(--r);font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s;border:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(30,136,229,.3)}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#388E3C;transform:translateY(-1px)}
+.btn-outline{border:1.5px solid var(--border);color:var(--heading);background:#fff}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn-sm{padding:7px 14px;font-size:.8rem}
+.btn-danger{background:#EF4444;color:#fff}
+.btn-danger:hover{background:#DC2626}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.tag-blue{background:var(--blue-pale);color:var(--blue)}
+.tag-green{background:var(--green-pale);color:var(--green)}
+.tag-teal{background:var(--teal-pale);color:var(--teal)}
+.tag-warn{background:#FEF3C7;color:#B45309}
+
+/* ══════════════════════════════════════════
+   BLOG NAVBAR
+══════════════════════════════════════════ */
+.bnav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+.bnav.scrolled{box-shadow:var(--sh)}
+.bnav__inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.bnav__brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.bnav__logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bnav__logo svg{width:18px;height:18px;fill:#fff}
+.bnav__name{font-family:var(--fd);font-weight:700;font-size:1.1rem;color:var(--heading)}
+.bnav__name span{color:var(--blue)}
+.bnav__links{display:flex;gap:2px}
+.bnav__links a{padding:6px 13px;border-radius:7px;font-size:.85rem;font-weight:500;color:var(--body);cursor:pointer;transition:all .2s}
+.bnav__links a:hover{background:var(--blue-pale);color:var(--blue)}
+.bnav__right{display:flex;align-items:center;gap:10px}
+.bnav__search{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 12px}
+.bnav__search input{border:none;background:none;outline:none;font-size:.85rem;color:var(--heading);width:130px}
+.bnav__search svg{width:15px;height:15px;fill:var(--muted);flex-shrink:0}
+.bnav__ham{display:none;flex-direction:column;gap:5px;padding:4px}
+.bnav__ham span{display:block;width:21px;height:2px;background:var(--heading);border-radius:2px}
+.bmobile{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--border);padding:10px 20px 16px;gap:4px}
+.bmobile a{padding:9px 12px;border-radius:7px;font-weight:500;color:var(--body);cursor:pointer}
+.bmobile a:hover{background:var(--blue-pale);color:var(--blue)}
+.bmobile.open{display:flex}
+
+/* ══════════════════════════════════════════
+   BLOG HERO
+══════════════════════════════════════════ */
+.bhero{padding:76px 0 56px;background:var(--white);position:relative;overflow:hidden}
+.bhero__bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 60% at 80% 30%,rgba(30,136,229,.07) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(38,166,154,.06) 0%,transparent 70%)}
+.bhero__grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(30,136,229,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(30,136,229,.03) 1px,transparent 1px);background-size:40px 40px}
+.bhero__inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.bhero__eye{display:inline-flex;align-items:center;gap:7px;background:var(--blue-pale);color:var(--blue);font-size:.75rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+.bhero__eye .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.bhero__h1{font-family:var(--fd);font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--heading);line-height:1.18;letter-spacing:-.02em;margin-bottom:18px}
+.bhero__h1 em{font-style:normal;color:var(--blue);position:relative}
+.bhero__h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:2px;transform:scaleX(0);transform-origin:left;animation:uline .8s .5s forwards}
+@keyframes uline{to{transform:scaleX(1)}}
+.bhero__sub{font-size:1rem;color:var(--body);line-height:1.75;margin-bottom:30px;max-width:460px}
+.bhero__btns{display:flex;gap:12px;flex-wrap:wrap}
+.bhero__stats{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}
+.bhero__sv{font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--heading);line-height:1}
+.bhero__sv span{color:var(--blue)}
+.bhero__sl{font-size:.75rem;color:var(--muted);margin-top:3px}
+/* Hero visual */
+.bhero__vis{position:relative}
+.bhero__card{background:#fff;border-radius:var(--rl);box-shadow:var(--shl);overflow:hidden;border:1px solid var(--border)}
+.bhero__cimg{height:200px;background:linear-gradient(135deg,#1E88E5 0%,#26A69A 60%,#43A047 100%);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.bhero__cbody{padding:20px}
+.bhero__ctitle{font-family:var(--fd);font-weight:600;font-size:.95rem;color:var(--heading);margin:10px 0 6px}
+.bhero__ctext{font-size:.8rem;color:var(--body);line-height:1.6}
+.bhero__float{position:absolute;background:#fff;border-radius:var(--r);box-shadow:var(--shl);border:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.bhero__float1{bottom:-16px;left:-28px;animation:fl1 4s ease-in-out infinite}
+.bhero__float2{top:24px;right:-20px;animation:fl2 5s ease-in-out infinite}
+@keyframes fl1{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes fl2{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.bhero__ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.bhero__fval{font-size:.85rem;font-weight:600;color:var(--heading)}
+.bhero__flbl{font-size:.72rem;color:var(--muted)}
+
+/* ══════════════════════════════════════════
+   SECTION HEADER
+══════════════════════════════════════════ */
+.seye{font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:10px}
+.stitle{font-family:var(--fd);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.25}
+.stitle span{color:var(--teal)}
+.ssub{font-size:.9rem;color:var(--muted);margin-top:10px;line-height:1.7}
+
+/* ══════════════════════════════════════════
+   CATEGORIES
+══════════════════════════════════════════ */
+.bcats{background:#fff;padding:56px 0}
+.bcats__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:40px}
+.bcat{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.bcat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.bcat:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:transparent}
+.bcat:hover::after{transform:scaleX(1)}
+.bcat__icon{width:46px;height:46px;border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.bcat__name{font-size:.8rem;font-weight:600;color:var(--heading);line-height:1.3}
+.bcat__count{font-size:.72rem;color:var(--muted);margin-top:3px}
+
+/* ══════════════════════════════════════════
+   ARTICLES GRID
+══════════════════════════════════════════ */
+.barts{padding:64px 0;background:var(--bg)}
+.barts__hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:14px}
+.barts__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bcard{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .22s}
+.bcard:hover{transform:translateY(-4px);box-shadow:var(--shl);border-color:transparent}
+.bcard__img{height:170px;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.bcard__body{padding:20px}
+.bcard__title{font-family:var(--fd);font-weight:600;font-size:.95rem;color:var(--heading);line-height:1.4;margin:9px 0 8px}
+.bcard:hover .bcard__title{color:var(--blue)}
+.bcard__exc{font-size:.8rem;color:var(--body);line-height:1.65;margin-bottom:14px}
+.bcard__aff{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+.bcard__meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
+.bempty{text-align:center;padding:60px 0;color:var(--muted)}
+.bempty__icon{font-size:3rem;margin-bottom:16px}
+
+/* ══════════════════════════════════════════
+   SINGLE ARTICLE
+══════════════════════════════════════════ */
+.bsingle{padding-bottom:80px}
+.bsingle__hero{height:320px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative}
+.bsingle__hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--bg) 100%)}
+.bsingle__body{max-width:780px;margin:0 auto;padding:0 20px}
+.bsingle__meta{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);margin-bottom:20px;flex-wrap:wrap;position:relative;z-index:1;margin-top:-20px}
+.bsingle__sep{width:4px;height:4px;background:var(--border);border-radius:50%}
+.bsingle__h1{font-family:var(--fd);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;color:var(--heading);line-height:1.2;letter-spacing:-.02em;margin-bottom:16px}
+.bsingle__exc{font-size:1rem;color:var(--body);line-height:1.75;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--border);font-style:italic}
+.bsingle__content{font-size:.95rem;color:var(--body);line-height:1.85}
+.bsingle__content h2{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:var(--heading);margin:36px 0 14px}
+.bsingle__content h3{font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--heading);margin:26px 0 10px}
+.bsingle__content p{margin-bottom:18px}
+.bsingle__content ul,.bsingle__content ol{padding-left:24px;margin-bottom:18px}
+.bsingle__content li{margin-bottom:8px}
+.bsingle__content a{color:var(--blue);text-decoration:underline}
+.bsingle__content a.affiliate-link{color:var(--green);font-weight:600;text-decoration:underline}
+.bsingle__content strong{color:var(--heading);font-weight:600}
+.bsingle__content blockquote{border-left:3px solid var(--blue);padding:12px 20px;background:var(--blue-pale);border-radius:0 8px 8px 0;margin:24px 0;font-style:italic;color:var(--heading)}
+/* Affiliate disclaimer */
+.bdisc{background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--r);padding:16px 20px;margin-bottom:28px;display:flex;gap:12px;align-items:flex-start}
+.bdisc__icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.bdisc__text{font-size:.82rem;color:#92400E;line-height:1.6}
+.bdisc__text strong{font-weight:600}
+.bback{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:.875rem;padding:14px 0;cursor:pointer;margin-bottom:4px}
+.bback:hover{opacity:.7}
+
+/* ══════════════════════════════════════════
+   COMMENTS
+══════════════════════════════════════════ */
+.bcomments{max-width:780px;margin:0 auto;padding:48px 20px 0;border-top:1px solid var(--border)}
+.bcomments__title{font-family:var(--fd);font-weight:700;font-size:1.3rem;color:var(--heading);margin-bottom:28px}
+.bcomment{display:flex;gap:14px;margin-bottom:22px}
+.bcomment__av{width:38px;height:38px;border-radius:50%;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--blue);flex-shrink:0}
+.bcomment__box{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;flex:1}
+.bcomment__name{font-weight:600;font-size:.85rem;color:var(--heading)}
+.bcomment__date{font-size:.75rem;color:var(--muted);margin-left:8px}
+.bcomment__text{font-size:.875rem;color:var(--body);line-height:1.65;margin-top:6px}
+.bcform{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px;margin-top:32px}
+.bcform__title{font-family:var(--fd);font-weight:600;font-size:1rem;color:var(--heading);margin-bottom:20px}
+.bcform__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrp{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fgrp label{font-size:.8rem;font-weight:600;color:var(--heading)}
+.fgrp input,.fgrp textarea,.fgrp select{padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.875rem;color:var(--heading);outline:none;transition:border-color .2s;background:var(--bg);width:100%}
+.fgrp input:focus,.fgrp textarea:focus,.fgrp select:focus{border-color:var(--blue);background:#fff}
+.fgrp textarea{resize:vertical;min-height:100px}
+
+/* ══════════════════════════════════════════
+   TIPS SECTION (dark)
+══════════════════════════════════════════ */
+.btips{background:var(--heading);padding:72px 0}
+.btips__hdr{text-align:center;margin-bottom:48px}
+.btips__eye{font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:12px}
+.btips__title{font-family:var(--fd);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;color:#fff}
+.btips__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.btip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:28px 24px;transition:all .22s}
+.btip:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.btip__num{font-family:var(--fd);font-size:2.5rem;font-weight:700;color:rgba(255,255,255,.07);line-height:1}
+.btip__icon{width:44px;height:44px;border-radius:8px;background:rgba(38,166,154,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:4px 0 16px}
+.btip__title{font-family:var(--fd);font-weight:600;color:#fff;margin-bottom:8px}
+.btip__text{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7}
+
+/* ══════════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════════ */
+.bnl{padding:64px 0;background:var(--bg)}
+.bnl__box{background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:var(--rl);padding:56px;text-align:center;position:relative;overflow:hidden}
+.bnl__box::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.bnl__inner{position:relative;z-index:1}
+.bnl__tag{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.bnl__title{font-family:var(--fd);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;color:#fff;margin-bottom:10px}
+.bnl__sub{font-size:.9rem;color:rgba(255,255,255,.75);margin-bottom:28px}
+.bnl__form{display:flex;gap:10px;max-width:440px;margin:0 auto}
+.bnl__input{flex:1;padding:12px 16px;border:none;border-radius:8px;font-size:.875rem;background:rgba(255,255,255,.95);color:var(--heading);outline:none}
+.bnl__btn{padding:12px 20px;background:var(--heading);color:#fff;border:none;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s}
+.bnl__btn:hover{background:#1E293B}
+.bnl__note{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:12px}
+
+/* ══════════════════════════════════════════
+   BLOG FOOTER
+══════════════════════════════════════════ */
+.bfoot{background:#0B1120;color:rgba(255,255,255,.6);padding:56px 0 0}
+.bfoot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
+.bfoot__name{font-family:var(--fd);font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:10px}
+.bfoot__tag{font-size:.8rem;line-height:1.7;margin-bottom:20px}
+.bfoot__ctitle{font-size:.75rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.bfoot__links{display:flex;flex-direction:column;gap:9px}
+.bfoot__links a{font-size:.8rem;color:rgba(255,255,255,.5);transition:color .2s;cursor:pointer}
+.bfoot__links a:hover{color:var(--teal)}
+.bfoot__disc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px 16px;font-size:.73rem;line-height:1.6;color:rgba(255,255,255,.3);margin-bottom:20px}
+.bfoot__disc strong{color:rgba(255,255,255,.5)}
+.bfoot__btm{padding:18px 0;display:flex;justify-content:space-between;font-size:.75rem;color:rgba(255,255,255,.25);flex-wrap:wrap;gap:8px}
+
+/* ══════════════════════════════════════════
+   ADMIN — LOGIN
+══════════════════════════════════════════ */
+#page-login{background:var(--adm-bg);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.abox{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--rl);padding:44px;width:100%;max-width:420px}
+.abox__logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.abox__logo svg{width:26px;height:26px;fill:#fff}
+.abox__title{font-family:var(--fd);font-weight:700;font-size:1.4rem;color:var(--adm-text);text-align:center;margin-bottom:6px}
+.abox__sub{font-size:.82rem;color:var(--adm-muted);text-align:center;margin-bottom:28px}
+.afield{margin-bottom:18px}
+.afield label{display:block;font-size:.78rem;font-weight:600;color:var(--adm-text);margin-bottom:6px}
+.afield input,.afield textarea,.afield select{width:100%;padding:11px 14px;background:var(--adm-bg);border:1.5px solid var(--adm-border);border-radius:8px;color:var(--adm-text);font-size:.875rem;outline:none;transition:border-color .2s}
+.afield input:focus,.afield textarea:focus,.afield select:focus{border-color:var(--blue)}
+.afield textarea{resize:vertical;min-height:110px}
+.afield select option{background:var(--adm-card)}
+.aerr{color:#F87171;font-size:.8rem;margin-top:8px;display:none}
+.abox__btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s;margin-top:4px}
+.abox__btn:hover{background:var(--blue-dark)}
+
+/* ══════════════════════════════════════════
+   ADMIN — LAYOUT
+══════════════════════════════════════════ */
+#page-admin{background:var(--adm-bg);min-height:100vh;display:flex}
+.aside{width:240px;background:var(--adm-side);border-right:1px solid var(--adm-border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;overflow-y:auto;z-index:50;transition:transform .3s}
+.aside__logo{display:flex;align-items:center;gap:10px;padding:20px 18px;border-bottom:1px solid var(--adm-border)}
+.aside__li{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.aside__li svg{width:17px;height:17px;fill:#fff}
+.aside__ln{font-family:var(--fd);font-weight:700;font-size:.95rem;color:#fff;line-height:1.2}
+.aside__ls{font-size:.68rem;color:var(--adm-muted)}
+.anav{padding:16px 10px;flex:1}
+.anav__sec{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--adm-muted);padding:4px 10px 8px}
+.anav__item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:rgba(255,255,255,.5);font-size:.85rem;font-weight:500;cursor:pointer;margin-bottom:2px;transition:all .2s}
+.anav__item:hover{background:rgba(255,255,255,.06);color:#fff}
+.anav__item.active{background:rgba(30,136,229,.2);color:var(--blue)}
+.anav__item svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
+.anav__badge{margin-left:auto;background:#EF4444;color:#fff;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:10px}
+.aside__foot{padding:14px 10px;border-top:1px solid var(--adm-border)}
+.amain{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.atopbar{background:var(--adm-side);border-bottom:1px solid var(--adm-border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.atopbar__title{font-family:var(--fd);font-weight:600;font-size:1rem;color:#fff}
+.atopbar__right{display:flex;align-items:center;gap:12px}
+.atopbar__av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
+.atopbar__name{font-size:.82rem;color:var(--adm-text);font-weight:500}
+.acontent{padding:28px 24px;flex:1}
+.aham{display:none;padding:4px}
+.aham span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin-bottom:5px}
+/* Tabs */
+.atab{display:none}
+.atab.active{display:block}
+/* Stats */
+.astats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.astat{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:20px}
+.astat__icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px}
+.astat__val{font-family:var(--fd);font-size:1.8rem;font-weight:700;color:#fff;line-height:1}
+.astat__lbl{font-size:.75rem;color:var(--adm-muted);margin-top:4px}
+/* Card */
+.acard{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:24px;margin-bottom:20px}
+.acard__title{font-family:var(--fd);font-weight:600;font-size:.95rem;color:#fff;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--adm-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* Table */
+.atable{width:100%;border-collapse:collapse}
+.atable th{text-align:left;font-size:.72rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--adm-muted);padding:8px 12px;border-bottom:1px solid var(--adm-border)}
+.atable td{padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.atable tr:last-child td{border-bottom:none}
+.atable tr:hover td{background:rgba(255,255,255,.02)}
+.atable .pt{font-weight:500;color:var(--adm-text);font-size:.875rem}
+.atable .pc{font-size:.75rem;color:var(--adm-muted);margin-top:3px}
+.pstat{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.72rem;font-weight:600}
+.pstat-pub{background:rgba(67,160,71,.2);color:#86EFAC}
+.pstat-draft{background:rgba(148,163,184,.1);color:var(--adm-muted)}
+.acts{display:flex;gap:7px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.abtn-edit{background:rgba(30,136,229,.2);color:#93C5FD}
+.abtn-edit:hover{background:rgba(30,136,229,.35)}
+.abtn-del{background:rgba(239,68,68,.15);color:#FCA5A5}
+.abtn-del:hover{background:rgba(239,68,68,.3)}
+.abtn-pub{background:rgba(67,160,71,.2);color:#86EFAC}
+.abtn-pub:hover{background:rgba(67,160,71,.35)}
+/* Editor */
+.aeditor{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);overflow:hidden}
+.atoolbar{display:flex;flex-wrap:wrap;gap:4px;padding:10px 12px;background:rgba(0,0,0,.2);border-bottom:1px solid var(--adm-border)}
+.atool{padding:5px 10px;border-radius:5px;font-size:.78rem;font-weight:600;color:var(--adm-muted);cursor:pointer;border:1px solid transparent;transition:all .15s;background:none}
+.atool:hover{background:rgba(255,255,255,.07);color:#fff}
+.atool-aff{background:rgba(67,160,71,.2)!important;color:#86EFAC!important;border-color:rgba(67,160,71,.3)!important}
+.aeditor__ta{width:100%;min-height:320px;padding:16px;background:rgba(0,0,0,.15);border:none;outline:none;color:var(--adm-text);font-size:.9rem;line-height:1.85;resize:vertical}
+/* Toggle */
+.atoggle{display:flex;align-items:center;gap:10px}
+.atoggle input{display:none}
+.atoggle__tr{width:44px;height:24px;background:var(--adm-border);border-radius:12px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.atoggle input:checked+.atoggle__tr{background:var(--green)}
+.atoggle__tr::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.atoggle input:checked+.atoggle__tr::after{transform:translateX(20px)}
+/* Comment rows */
+.acomrow{background:rgba(0,0,0,.12);border:1px solid var(--adm-border);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.acomrow__hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.acomrow__name{font-weight:600;color:#fff;font-size:.875rem}
+.acomrow__info{font-size:.75rem;color:var(--adm-muted)}
+.acomrow__text{font-size:.85rem;color:var(--adm-text);line-height:1.6;margin-bottom:12px}
+/* Export card */
+.aexport{background:linear-gradient(135deg,rgba(30,136,229,.15),rgba(38,166,154,.1));border:1px solid rgba(30,136,229,.3);border-radius:var(--r);padding:22px;display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:#1E293B;color:#fff;padding:14px 20px;border-radius:var(--r);font-size:.875rem;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:var(--shl);transform:translateY(80px);opacity:0;transition:all .3s;max-width:340px}
+.toast.show{transform:none;opacity:1}
+.toast-success{border-left:4px solid var(--green)}
+.toast-error{border-left:4px solid #EF4444}
+.toast-info{border-left:4px solid var(--blue)}
+
+/* ══════════════════════════════════════════
+   BACK TO TOP
+══════════════════════════════════════════ */
+.backtop{position:fixed;bottom:24px;right:24px;z-index:50;width:42px;height:42px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(30,136,229,.4);opacity:0;pointer-events:none;transition:all .25s;cursor:pointer;border:none}
+.backtop.on{opacity:1;pointer-events:all}
+.backtop:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.backtop svg{width:18px;height:18px;fill:#fff}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .barts__grid{grid-template-columns:repeat(2,1fr)}
+  .astats{grid-template-columns:repeat(2,1fr)}
+  .bfoot__grid{grid-template-columns:1fr 1fr}
+  .btips__grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .bhero__inner{grid-template-columns:1fr}
+  .bhero__vis{display:none}
+  .bhero__stats{gap:18px}
+  .barts__grid{grid-template-columns:1fr}
+  .bcats__grid{grid-template-columns:repeat(3,1fr)}
+  .bfoot__grid{grid-template-columns:1fr}
+  .btips__grid{grid-template-columns:1fr}
+  .bnl__form{flex-direction:column}
+  .bnl__box{padding:36px 20px}
+  .bnav__links{display:none}
+  .bnav__search{display:none}
+  .bnav__ham{display:flex}
+  .aside{transform:translateX(-100%)}
+  .aside.open{transform:translateX(0)}
+  .amain{margin-left:0}
+  .aham{display:block}
+  .atopbar{padding:0 16px}
+  .acontent{padding:20px 16px}
+  .astats{grid-template-columns:1fr 1fr}
+  .bcform__row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .bcats__grid{grid-template-columns:repeat(2,1fr)}
+  .bhero__stats{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     PAGE: BLOG HOME
+════════════════════════════════════════ -->
+<div id="page-blog" class="page">
+  <header>
+    <nav class="bnav" id="bnav">
+      <div class="container">
+        <div class="bnav__inner">
+          <div class="bnav__brand" onclick="goHome()">
+            <div class="bnav__logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 4.018 4.065 2 6.7 2 9.45 2 11.3 4.333 12 5.25 12.7 4.333 14.55 2 17.3 2c2.635 0 5.7 2.018 5.7 5.191 0 4.105-5.37 8.863-11 14.402z"/></svg></div>
+            <span class="bnav__name">Healthy <span>Living</span> Hub</span>
+          </div>
+          <div class="bnav__links">
+            <a onclick="filterCat('all')">All Topics</a>
+            <a onclick="filterCat('Nutrition')">Nutrition</a>
+            <a onclick="filterCat('Fitness')">Fitness</a>
+            <a onclick="filterCat('Mental Health')">Mental Health</a>
+            <a onclick="filterCat('Disease Prevention')">Prevention</a>
+          </div>
+          <div class="bnav__right">
+            <div class="bnav__search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" stroke="#94A3B8" stroke-width="2" fill="none"/><path d="m16 16 4 4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="text" placeholder="Search articles…" id="searchInput" oninput="searchArts(this.value)"/>
+            </div>
+            <button class="bnav__ham" id="bhamBtn"><span></span><span></span><span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="bmobile" id="bmobile">
+        <a onclick="filterCat('all')">All Topics</a>
+        <a onclick="filterCat('Nutrition')">Nutrition</a>
+        <a onclick="filterCat('Fitness')">Fitness</a>
+        <a onclick="filterCat('Mental Health')">Mental Health</a>
+        <a onclick="filterCat('Disease Prevention')">Prevention</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="bhero">
+    <div class="bhero__bg"></div><div class="bhero__grid"></div>
+    <div class="container">
+      <div class="bhero__inner">
+        <div>
+          <div class="bhero__eye"><span class="dot"></span>Trusted Health Resource</div>
+          <h1 class="bhero__h1">Empowering <em>Healthier Lives</em><br>Through Trusted Information</h1>
+          <p class="bhero__sub">Expert-backed health insights, nutrition guidance, wellness strategies, and lifestyle recommendations designed to help you thrive every day.</p>
+          <div class="bhero__btns">
+            <button class="btn btn-primary" onclick="document.getElementById('sec-arts').scrollIntoView({behavior:'smooth'})">Explore Articles</button>
+            <button class="btn btn-outline" onclick="document.getElementById('sec-cats').scrollIntoView({behavior:'smooth'})">Browse Topics</button>
+          </div>
+          <div class="bhero__stats">
+            <div><div class="bhero__sv" id="statTotal">0<span>+</span></div><div class="bhero__sl">Health Articles</div></div>
+            <div><div class="bhero__sv">13<span>+</span></div><div class="bhero__sl">Topic Categories</div></div>
+            <div><div class="bhero__sv">100<span>%</span></div><div class="bhero__sl">Evidence-Based</div></div>
+          </div>
+        </div>
+        <div class="bhero__vis">
+          <div class="bhero__card">
+            <div class="bhero__cimg" id="heroEmoji">🫀</div>
+            <div class="bhero__cbody">
+              <span class="tag tag-green">Featured Today</span>
+              <div class="bhero__ctitle" id="heroTitle">Loading…</div>
+              <div class="bhero__ctext" id="heroExc"></div>
+            </div>
+          </div>
+          <div class="bhero__float bhero__float1">
+            <div class="bhero__ficon" style="background:#E8F5E9">🥗</div>
+            <div><div class="bhero__fval">Nutrition Guide</div><div class="bhero__flbl">Updated today</div></div>
+          </div>
+          <div class="bhero__float bhero__float2">
+            <div class="bhero__ficon" style="background:#E3F0FC">🩺</div>
+            <div><div class="bhero__fval">Expert Reviewed</div><div class="bhero__flbl">Medically accurate</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bcats" id="sec-cats">
+    <div class="container">
+      <span class="seye">Browse By Topic</span>
+      <h2 class="stitle">Explore Our <span>Health Topics</span></h2>
+      <div class="bcats__grid" id="catsGrid"></div>
+    </div>
+  </section>
+
+  <section class="barts" id="sec-arts">
+    <div class="container">
+      <div class="barts__hdr">
+        <div>
+          <span class="seye" id="artsEye">Latest Articles</span>
+          <h2 class="stitle" id="artsTitle">Recent <span>Health Articles</span></h2>
+        </div>
+        <button class="btn btn-outline" onclick="filterCat('all')">View All</button>
+      </div>
+      <div class="barts__grid" id="artsGrid"></div>
+      <div id="noArts" class="bempty hidden"><div class="bempty__icon">📭</div><p>No articles found. Check back soon!</p></div>
+    </div>
+  </section>
+
+  <section class="btips">
+    <div class="container">
+      <div class="btips__hdr">
+        <span class="btips__eye">Daily Wellness</span>
+        <h2 class="btips__title">Simple Habits That Change Everything</h2>
+      </div>
+      <div class="btips__grid">
+        <div class="btip"><div class="btip__num">01</div><div class="btip__icon">💧</div><div class="btip__title">Hydrate Intentionally</div><p class="btip__text">Aim for 2–3 litres daily. Proper hydration improves cognition, kidney health, skin, and energy levels throughout the day.</p></div>
+        <div class="btip"><div class="btip__num">02</div><div class="btip__icon">🥦</div><div class="btip__title">Eat More Plants</div><p class="btip__text">Fill half your plate with vegetables and fruits at every meal for fibre, antioxidants, and disease protection.</p></div>
+        <div class="btip"><div class="btip__num">03</div><div class="btip__icon">🚶</div><div class="btip__title">Move Every Hour</div><p class="btip__text">Prolonged sitting raises cardiovascular risk. A 5-minute walk every hour counteracts many of these harmful effects.</p></div>
+        <div class="btip"><div class="btip__num">04</div><div class="btip__icon">😴</div><div class="btip__title">Prioritise Sleep</div><p class="btip__text">7–9 hours of quality sleep regulates hormones, repairs tissues, and dramatically reduces all-cause mortality risk.</p></div>
+        <div class="btip"><div class="btip__num">05</div><div class="btip__icon">🧘</div><div class="btip__title">Practice Mindfulness</div><p class="btip__text">10 minutes of daily meditation reduces cortisol, improves emotional regulation, and lowers blood pressure over time.</p></div>
+        <div class="btip"><div class="btip__num">06</div><div class="btip__icon">🩺</div><div class="btip__title">Schedule Checkups</div><p class="btip__text">Routine health screenings catch problems early when most treatable. Prevention always beats late-stage intervention.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bnl">
+    <div class="container">
+      <div class="bnl__box">
+        <div class="bnl__inner">
+          <span class="bnl__tag">📬 Weekly Health Digest</span>
+          <h2 class="bnl__title">Stay Ahead of Your Health</h2>
+          <p class="bnl__sub">Join thousands who receive our curated health insights and wellness tips every week — completely free.</p>
+          <div class="bnl__form">
+            <input class="bnl__input" type="email" placeholder="Your email address…" id="nlEmail"/>
+            <button class="bnl__btn" onclick="subNL()">Subscribe Free</button>
+          </div>
+          <p class="bnl__note">No spam, ever. Unsubscribe at any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bfoot">
+    <div class="container">
+      <div class="bfoot__grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div class="bnav__logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 4.018 4.065 2 6.7 2 9.45 2 11.3 4.333 12 5.25 12.7 4.333 14.55 2 17.3 2c2.635 0 5.7 2.018 5.7 5.191 0 4.105-5.37 8.863-11 14.402z" fill="white"/></svg></div>
+            <span class="bfoot__name">Healthy Living Hub</span>
+          </div>
+          <p class="bfoot__tag">Empowering healthier lives through trusted, evidence-based information accessible to everyone.</p>
+        </div>
+        <div>
+          <div class="bfoot__ctitle">Health Topics</div>
+          <ul class="bfoot__links">
+            <li><a onclick="filterCat('Nutrition')">Nutrition &amp; Diet</a></li>
+            <li><a onclick="filterCat('Fitness')">Fitness &amp; Exercise</a></li>
+            <li><a onclick="filterCat('Mental Health')">Mental Health</a></li>
+            <li><a onclick="filterCat('Disease Prevention')">Disease Prevention</a></li>
+            <li><a onclick="filterCat('Women Health')">Women's Health</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="bfoot__ctitle">More Topics</div>
+          <ul class="bfoot__links">
+            <li><a onclick="filterCat('Men Health')">Men's Health</a></li>
+            <li><a onclick="filterCat('Child Health')">Child Health</a></li>
+            <li><a onclick="filterCat('Healthy Aging')">Healthy Aging</a></li>
+            <li><a onclick="filterCat('Radiology')">Medical Imaging</a></li>
+            <li><a onclick="filterCat('First Aid')">First Aid</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="bfoot__ctitle">About</div>
+          <ul class="bfoot__links">
+            <li><a href="#">Our Mission</a></li>
+            <li><a href="#">Editorial Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a onclick="goAdmin()" style="color:rgba(255,255,255,.2)">Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bfoot__disc"><strong>Medical Disclaimer:</strong> Content on Healthy Living Hub is for general informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding any medical concerns.</div>
+      <div class="bfoot__btm"><span>© 2026 Healthy Living Hub. All rights reserved.</span><span>Made with ❤️ for healthier communities</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: SINGLE ARTICLE
+════════════════════════════════════════ -->
+<div id="page-article" class="page">
+  <header>
+    <nav class="bnav">
+      <div class="container">
+        <div class="bnav__inner">
+          <div class="bnav__brand" onclick="goHome()">
+            <div class="bnav__logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 4.018 4.065 2 6.7 2 9.45 2 11.3 4.333 12 5.25 12.7 4.333 14.55 2 17.3 2c2.635 0 5.7 2.018 5.7 5.191 0 4.105-5.37 8.863-11 14.402z"/></svg></div>
+            <span class="bnav__name">Healthy <span>Living</span> Hub</span>
+          </div>
+          <div class="bnav__right"><button class="btn btn-outline btn-sm" onclick="goHome()">← Back to Blog</button></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="bsingle">
+    <div id="artHero" class="bsingle__hero"></div>
+    <div class="bsingle__body">
+      <button class="bback" onclick="goHome()">← Back to all articles</button>
+      <div id="artDisc" class="bdisc hidden">
+        <span class="bdisc__icon">🔗</span>
+        <div class="bdisc__text" id="artDiscText"></div>
+      </div>
+      <div id="artMeta" class="bsingle__meta"></div>
+      <h1 id="artTitle" class="bsingle__h1"></h1>
+      <p id="artExc" class="bsingle__exc"></p>
+      <div id="artContent" class="bsingle__content"></div>
+    </div>
+  </div>
+  <div class="bcomments" id="commentsSection">
+    <h3 class="bcomments__title">Comments <span id="commCount" style="font-size:.9rem;color:var(--muted);font-weight:400;"></span></h3>
+    <div id="commList"></div>
+    <div class="bcform">
+      <div class="bcform__title">💬 Leave a Comment</div>
+      <div class="bcform__row">
+        <div class="fgrp"><label>Your Name *</label><input type="text" id="cName" placeholder="John Doe"/></div>
+        <div class="fgrp"><label>Email (not published)</label><input type="email" id="cEmail" placeholder="you@example.com"/></div>
+      </div>
+      <div class="fgrp"><label>Your Comment *</label><textarea id="cText" placeholder="Share your thoughts or experience…"></textarea></div>
+      <div style="font-size:.75rem;color:var(--muted);margin-bottom:14px;">💡 Comments are reviewed before appearing publicly.</div>
+      <button class="btn btn-primary" onclick="submitComment()">Post Comment</button>
+    </div>
+  </div>
+  <div style="background:#0B1120;padding:20px 0;text-align:center;font-size:.75rem;color:rgba(255,255,255,.25);">© 2026 Healthy Living Hub. All rights reserved.</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: ADMIN LOGIN
+════════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="abox">
+    <div class="abox__logo"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 4.018 4.065 2 6.7 2 9.45 2 11.3 4.333 12 5.25 12.7 4.333 14.55 2 17.3 2c2.635 0 5.7 2.018 5.7 5.191 0 4.105-5.37 8.863-11 14.402z"/></svg></div>
+    <div class="abox__title">Admin Panel</div>
+    <div class="abox__sub">Healthy Living Hub · Content Management</div>
+    <div class="afield"><label>Password</label><input type="password" id="loginPwd" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <div class="aerr" id="loginErr">Incorrect password. Please try again.</div>
+    <button class="abox__btn" onclick="doLogin()">Sign In →</button>
+    <div style="text-align:center;margin-top:18px;"><button style="font-size:.8rem;color:var(--adm-muted);background:none;border:none;cursor:pointer;" onclick="goHome()">← Return to Blog</button></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: ADMIN PANEL
+════════════════════════════════════════ -->
+<div id="page-admin" class="page">
+  <!-- Sidebar -->
+  <aside class="aside" id="admSide">
+    <div class="aside__logo">
+      <div class="aside__li"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 4.018 4.065 2 6.7 2 9.45 2 11.3 4.333 12 5.25 12.7 4.333 14.55 2 17.3 2c2.635 0 5.7 2.018 5.7 5.191 0 4.105-5.37 8.863-11 14.402z"/></svg></div>
+      <div><div class="aside__ln">Healthy Living Hub</div><div class="aside__ls">Admin Dashboard</div></div>
+    </div>
+    <nav class="anav">
+      <div class="anav__sec">Main</div>
+      <div class="anav__item active" id="nav-dashboard" onclick="admTab('dashboard')">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard
+      </div>
+      <div class="anav__sec">Content</div>
+      <div class="anav__item" id="nav-posts" onclick="admTab('posts')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v7h7v9H6z"/></svg>All Posts
+      </div>
+      <div class="anav__item" id="nav-new-post" onclick="admTab('new-post')">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>New Post
+      </div>
+      <div class="anav__item" id="nav-comments" onclick="admTab('comments')">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>Comments
+        <span class="anav__badge hidden" id="commBadge">0</span>
+      </div>
+      <div class="anav__sec">Site</div>
+      <div class="anav__item" id="nav-settings" onclick="admTab('settings')">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Settings
+      </div>
+      <div class="anav__sec">Tools</div>
+      <div class="anav__item" onclick="exportSite()">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Export &amp; Download Site
+      </div>
+      <div class="anav__item" onclick="goHome()">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>View Blog
+      </div>
+    </nav>
+    <div class="aside__foot">
+      <div class="anav__item" onclick="doLogout()">
+        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>Logout
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="amain">
+    <div class="atopbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="aham" id="ahamBtn"><span></span><span></span><span></span></button>
+        <div class="atopbar__title" id="aTopTitle">Dashboard</div>
+      </div>
+      <div class="atopbar__right">
+        <div class="atopbar__av" id="aAvatar">I</div>
+        <span class="atopbar__name" id="aAdminName">Admin</span>
+      </div>
+    </div>
+    <div class="acontent">
+
+      <!-- ── TAB: DASHBOARD ── -->
+      <div class="atab active" id="tab-dashboard">
+        <div class="astats" id="admStats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="acard"><div class="acard__title">Recent Posts</div><div id="recentPosts"></div></div>
+          <div class="acard"><div class="acard__title">Pending Comments <span id="pendCount" style="font-size:.8rem;font-weight:400;color:var(--adm-muted);"></span></div><div id="pendComms"></div></div>
+        </div>
+        <div class="aexport">
+          <div style="font-size:2.5rem;">📤</div>
+          <div style="flex:1;">
+            <div style="font-family:var(--fd);font-weight:600;color:#fff;margin-bottom:5px;">Export &amp; Publish Your Site</div>
+            <div style="font-size:.8rem;color:var(--adm-muted);line-height:1.55;">After writing articles, click Export to download your updated <code style="background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;font-size:.75rem;">index.html</code>. Then push it to GitHub — your articles go live for all visitors worldwide.</div>
+          </div>
+          <button class="btn btn-primary" onclick="exportSite()" style="flex-shrink:0;">Export Site</button>
+        </div>
+      </div>
+
+      <!-- ── TAB: ALL POSTS ── -->
+      <div class="atab" id="tab-posts">
+        <div class="acard">
+          <div class="acard__title">All Posts <button class="btn btn-primary btn-sm" onclick="admTab('new-post')">+ New Post</button></div>
+          <div style="overflow-x:auto;">
+            <table class="atable">
+              <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Affiliate</th><th>Actions</th></tr></thead>
+              <tbody id="postsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: NEW / EDIT POST ── -->
+      <div class="atab" id="tab-new-post">
+        <div class="acard">
+          <div class="acard__title" id="edTitle">Create New Post</div>
+          <input type="hidden" id="editId"/>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="afield" style="grid-column:1/-1"><label>Article Title *</label><input type="text" id="pTitle" placeholder="e.g. The Complete Guide to Heart Health"/></div>
+            <div class="afield"><label>Category *</label>
+              <select id="pCat">
+                <option value="">Select category…</option>
+                <option value="Nutrition">Nutrition &amp; Healthy Eating</option>
+                <option value="Fitness">Fitness &amp; Physical Activity</option>
+                <option value="Mental Health">Mental Health &amp; Wellness</option>
+                <option value="Disease Prevention">Disease Prevention</option>
+                <option value="Women Health">Women's Health</option>
+                <option value="Men Health">Men's Health</option>
+                <option value="Child Health">Child Health</option>
+                <option value="Healthy Aging">Healthy Aging</option>
+                <option value="Radiology">Medical Imaging &amp; Radiology</option>
+                <option value="Public Health">Public Health Education</option>
+                <option value="First Aid">First Aid &amp; Safety</option>
+                <option value="Lifestyle">Healthy Lifestyle Tips</option>
+                <option value="Community Health">Community Health</option>
+              </select>
+            </div>
+            <div class="afield"><label>Cover Emoji</label>
+              <select id="pEmoji">
+                <option value="🫀">🫀 Heart / Cardiology</option>
+                <option value="🧠">🧠 Brain / Mental Health</option>
+                <option value="🥗">🥗 Nutrition</option>
+                <option value="🏃">🏃 Fitness</option>
+                <option value="🩺">🩺 Medical</option>
+                <option value="🩻">🩻 X-Ray / Radiology</option>
+                <option value="💊">💊 Medicine</option>
+                <option value="👶">👶 Child Health</option>
+                <option value="👩">👩 Women's Health</option>
+                <option value="👨">👨 Men's Health</option>
+                <option value="🧓">🧓 Healthy Aging</option>
+                <option value="🌿">🌿 Lifestyle</option>
+                <option value="🩹">🩹 First Aid</option>
+                <option value="🌍">🌍 Public Health</option>
+                <option value="💪">💪 Strength / Fitness</option>
+                <option value="🍎">🍎 Nutrition / Diet</option>
+                <option value="😴">😴 Sleep</option>
+                <option value="🧘">🧘 Mindfulness</option>
+              </select>
+            </div>
+            <div class="afield"><label>Author Name</label><input type="text" id="pAuthor" placeholder="e.g. Health Team"/></div>
+            <div class="afield"><label>Read Time</label><input type="text" id="pRead" placeholder="e.g. 5 min read"/></div>
+          </div>
+          <div class="afield"><label>Short Excerpt / Summary *</label><textarea id="pExc" style="min-height:75px;" placeholder="A 2–3 sentence summary shown on the homepage…"></textarea></div>
+
+          <!-- Content Editor -->
+          <div class="afield">
+            <label>Full Article Content *</label>
+            <div class="aeditor">
+              <div class="atoolbar">
+                <button class="atool" onclick="ins('bold')" title="Bold"><b>B</b></button>
+                <button class="atool" onclick="ins('italic')" title="Italic"><i>I</i></button>
+                <button class="atool" onclick="ins('h2')">H2</button>
+                <button class="atool" onclick="ins('h3')">H3</button>
+                <button class="atool" onclick="ins('p')">¶ Para</button>
+                <button class="atool" onclick="ins('ul')">• List</button>
+                <button class="atool" onclick="ins('bq')">❝ Quote</button>
+                <button class="atool" onclick="ins('link')">🔗 Link</button>
+                <button class="atool atool-aff" onclick="ins('aff')">💚 Affiliate Link</button>
+              </div>
+              <textarea class="aeditor__ta" id="pContent" placeholder="Write your article here using the toolbar above or type HTML directly.&#10;&#10;Examples:&#10;&lt;h2&gt;Your Section Heading&lt;/h2&gt;&#10;&lt;p&gt;Your paragraph text here.&lt;/p&gt;&#10;&lt;ul&gt;&lt;li&gt;List item one&lt;/li&gt;&lt;li&gt;List item two&lt;/li&gt;&lt;/ul&gt;&#10;&lt;blockquote&gt;An important quote.&lt;/blockquote&gt;"></textarea>
+            </div>
+            <div style="font-size:.72rem;color:var(--adm-muted);margin-top:6px;">💡 Select text then click a toolbar button to wrap it with formatting. Affiliate links appear in green for readers.</div>
+          </div>
+
+          <!-- Affiliate toggle -->
+          <div style="background:rgba(0,0,0,.12);border:1px solid var(--adm-border);border-radius:var(--r);padding:18px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <div>
+                <div style="color:#fff;font-weight:600;font-size:.9rem;margin-bottom:3px;">🔗 Contains Affiliate Links</div>
+                <div style="font-size:.75rem;color:var(--adm-muted);">Toggle on if this article has any affiliate or sponsored links</div>
+              </div>
+              <label class="atoggle"><input type="checkbox" id="pAff" onchange="toggleAffBox()"/><div class="atoggle__tr"></div></label>
+            </div>
+            <div id="affBox" class="hidden">
+              <div class="afield" style="margin-bottom:0;"><label>Affiliate Disclaimer Text (shown at top of article)</label><textarea id="pAffText" style="min-height:75px;" placeholder="e.g. This article contains affiliate links. If you purchase through my links, I may earn a small commission at no extra cost to you…"></textarea></div>
+            </div>
+          </div>
+
+          <!-- Publish toggle -->
+          <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.1);border:1px solid var(--adm-border);border-radius:var(--r);padding:16px;margin-bottom:20px;">
+            <div>
+              <div style="color:#fff;font-weight:600;font-size:.9rem;margin-bottom:3px;">Publish Status</div>
+              <div style="font-size:.75rem;color:var(--adm-muted);">Published posts are visible on the blog</div>
+            </div>
+            <label class="atoggle"><input type="checkbox" id="pPub" checked/><div class="atoggle__tr"></div></label>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-green" onclick="savePost()">💾 Save Post</button>
+            <button class="btn" style="border:1.5px solid var(--adm-border);color:var(--adm-muted);" onclick="clearEditor()">Clear Form</button>
+            <button class="btn" style="border:1.5px solid var(--adm-border);color:var(--adm-muted);" onclick="admTab('posts')">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: COMMENTS ── -->
+      <div class="atab" id="tab-comments">
+        <div class="acard">
+          <div class="acard__title">
+            Comment Moderation
+            <div style="display:flex;gap:8px;"><button class="abtn abtn-pub" onclick="approveAll()">✓ Approve All</button><button class="abtn abtn-del" onclick="deleteAll()">✕ Delete All</button></div>
+          </div>
+          <div id="commAdmin"></div>
+          <div id="noCommsMsg" style="text-align:center;padding:40px;color:var(--adm-muted);display:none;"><div style="font-size:2.5rem;margin-bottom:12px;">💬</div><p style="font-size:.875rem;">No comments yet.</p></div>
+        </div>
+      </div>
+
+      <!-- ── TAB: SETTINGS ── -->
+      <div class="atab" id="tab-settings">
+        <div class="acard">
+          <div class="acard__title">Site Settings</div>
+          <div class="afield"><label>Site Name</label><input type="text" id="sSiteName" placeholder="Healthy Living Hub"/></div>
+          <div class="afield"><label>Tagline</label><input type="text" id="sTagline" placeholder="Empowering Healthier Lives…"/></div>
+          <div class="afield"><label>Your Name (shown in admin)</label><input type="text" id="sAdminName" placeholder="Israel"/></div>
+          <div class="afield"><label>Default Affiliate Disclaimer Text</label><textarea id="sDisc" style="min-height:80px;"></textarea></div>
+          <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+        <div class="acard">
+          <div class="acard__title">Change Password</div>
+          <div class="afield"><label>Current Password</label><input type="password" id="sCurrPwd" placeholder="Current password"/></div>
+          <div class="afield"><label>New Password</label><input type="password" id="sNewPwd" placeholder="New password (min. 6 characters)"/></div>
+          <div class="afield"><label>Confirm New Password</label><input type="password" id="sConfPwd" placeholder="Repeat new password"/></div>
+          <button class="btn btn-primary" onclick="changePwd()">Update Password</button>
+        </div>
+        <div class="acard" style="background:rgba(239,68,68,.05);border-color:rgba(239,68,68,.2);">
+          <div class="acard__title" style="color:#F87171;">Danger Zone</div>
+          <p style="font-size:.82rem;color:var(--adm-muted);margin-bottom:16px;">Permanently delete all articles and comments added through the admin panel. The 6 default articles will be restored. This cannot be undone.</p>
+          <button class="btn btn-danger btn-sm" onclick="resetSite()">Reset All Content</button>
+        </div>
+      </div>
+
+    </div><!-- /acontent -->
+  </div><!-- /amain -->
+</div><!-- /page-admin -->
+
+<!-- TOAST & BACK TO TOP -->
+<div class="toast" id="toast"></div>
+<button class="backtop" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+/* ══════════════════════════════════════════
+   DEFAULT ARTICLES
+   (Exported versions inject articles here)
+══════════════════════════════════════════ */
+const DEFAULT_ARTICLES = window._EXPORTED_ARTICLES || [
+  {id:'d1',title:'Heart Disease Prevention: The Evidence-Based Guide Every Adult Needs',category:'Disease Prevention',emoji:'🫀',bg:'#E3F0FC',excerpt:'Cardiovascular disease is the leading cause of death worldwide, yet up to 80% of cases are preventable. This guide covers what genuinely works.',content:'<h2>Understanding Your Risk</h2><p>Heart disease develops over decades, driven by a combination of lifestyle choices, genetics, and environment. Knowing your personal risk factors is the crucial first step toward prevention.</p><h2>The Most Powerful Lifestyle Changes</h2><ul><li><strong>Quit smoking</strong> — within one year, coronary heart disease risk drops by 50%</li><li><strong>Manage blood pressure</strong> — even modest reductions dramatically cut stroke and heart attack risk</li><li><strong>Exercise regularly</strong> — 150 minutes of moderate activity per week is the evidence-based target</li><li><strong>Eat a heart-healthy diet</strong> — the Mediterranean diet remains one of the most studied and effective approaches</li></ul><h2>Know Your Numbers</h2><p>Blood pressure, cholesterol, and blood sugar should be checked regularly. Many people have dangerously elevated readings for years with no symptoms. Early detection saves lives.</p><blockquote>Prevention is not just better than cure — for heart disease, it is the cure. The damage done by a heart attack is largely irreversible.</blockquote><h2>The Bottom Line</h2><p>Small, consistent changes to how you eat, move, and live compound into dramatic reductions in risk over time. Start today — not tomorrow.</p>',author:'Health Team',date:'2026-06-01',readTime:'8 min read',hasAffiliate:false,affiliateDisclaimer:'',published:true},
+  {id:'d2',title:'The Anti-Inflammatory Diet: Foods That Help Your Body Heal Naturally',category:'Nutrition',emoji:'🥗',bg:'#E8F5E9',excerpt:'Chronic inflammation underlies diabetes, cancer, and heart disease. Discover which foods actively reduce systemic inflammation and how to build a practical meal plan.',content:'<h2>What Is Chronic Inflammation?</h2><p>Inflammation is your immune system\'s normal response to injury or infection. The problem arises when it becomes chronic — a persistent low-grade state that silently damages tissues and organs over time.</p><h2>Foods That Fight Inflammation</h2><ul><li><strong>Fatty fish</strong> (salmon, mackerel, sardines) — rich in omega-3 fatty acids that directly inhibit inflammatory pathways</li><li><strong>Leafy greens</strong> — packed with polyphenols and vitamins K and E</li><li><strong>Berries</strong> — blueberries, strawberries, and cherries contain powerful anthocyanins</li><li><strong>Turmeric</strong> — curcumin is one of the most studied natural anti-inflammatory compounds</li><li><strong>Extra virgin olive oil</strong> — oleocanthal has similar properties to ibuprofen at the molecular level</li></ul><h2>Foods That Promote Inflammation</h2><ul><li>Refined carbohydrates (white bread, pastries)</li><li>Fried foods and trans fats</li><li>Processed meats</li><li>Excess added sugars and sugary drinks</li></ul><blockquote>You cannot out-supplement a poor diet. Food is medicine — or it is not, depending on what you choose.</blockquote>',author:'Nutrition Team',date:'2026-05-28',readTime:'6 min read',hasAffiliate:false,affiliateDisclaimer:'',published:true},
+  {id:'d3',title:'Managing Anxiety in a Busy World: Strategies That Actually Work',category:'Mental Health',emoji:'🧠',bg:'#E0F2F1',excerpt:'From breathwork to cognitive reframing — science-backed techniques to reduce anxiety and build lasting emotional resilience in everyday life.',content:'<h2>Understanding Anxiety</h2><p>Anxiety is one of the most common mental health conditions globally. It exists on a spectrum from everyday worry to debilitating disorder. Understanding where you fall on that spectrum is the starting point for effective management.</p><h3>1. Controlled Breathing</h3><p>The 4-7-8 technique is remarkably effective: breathe in for 4 counts, hold for 7, exhale slowly for 8. This activates the parasympathetic nervous system and physiologically reduces the stress response within minutes.</p><h3>2. Cognitive Reframing</h3><p>Anxiety is often driven by catastrophic thinking. Cognitive Behavioural Therapy (CBT) techniques teach you to identify these thought patterns and replace them with realistic assessments.</p><h3>3. Physical Exercise</h3><p>Exercise is one of the most powerful anxiolytics available. Even a 20-minute brisk walk significantly reduces cortisol and increases endorphins. Regular exercise restructures the brain\'s response to stress over time.</p><h2>When to Seek Professional Help</h2><p>If anxiety significantly interferes with your daily life, relationships, or work, please reach out to a mental health professional. Effective treatments exist — you do not have to manage this alone.</p>',author:'Wellness Team',date:'2026-05-22',readTime:'5 min read',hasAffiliate:false,affiliateDisclaimer:'',published:true},
+  {id:'d4',title:'What Is an X-Ray? Understanding Diagnostic Imaging in Plain Language',category:'Radiology',emoji:'🩻',bg:'#FFF8E1',excerpt:'Demystifying radiographic imaging for everyone — what to expect, radiation doses, safety considerations, and when imaging is truly necessary.',content:'<h2>What Is an X-Ray?</h2><p>An X-ray is a type of electromagnetic radiation that passes through the body. Dense tissues like bone absorb more X-rays and appear white on the image; soft tissues absorb less and appear grey or black. This contrast allows doctors to see inside your body without surgery.</p><h2>When Are X-Rays Ordered?</h2><ul><li>Suspected fractures or bone injuries</li><li>Lung conditions (pneumonia, tuberculosis)</li><li>Heart size evaluation</li><li>Swallowed foreign objects</li><li>Certain joint conditions (arthritis)</li></ul><h2>Is Radiation Dangerous?</h2><p>The dose from a single chest X-ray is approximately 0.1 mSv — equivalent to about 10 days of normal background radiation from the environment. The risk is extremely small, and the benefit of an accurate diagnosis almost always outweighs it.</p><blockquote>X-rays remain one of the most valuable diagnostic tools in medicine, enabling doctors to see inside the body quickly and cost-effectively.</blockquote><h2>Who Performs X-Rays?</h2><p>Radiographers (radiologic technologists) perform the imaging procedure. Radiologists — specialist doctors — interpret the images and send a report to your referring physician.</p>',author:'Imaging Team',date:'2026-05-18',readTime:'5 min read',hasAffiliate:false,affiliateDisclaimer:'',published:true},
+  {id:'d5',title:'The Science of Sleep: Why 7–9 Hours Is Non-Negotiable for Your Health',category:'Lifestyle',emoji:'😴',bg:'#F3E5F5',excerpt:'Poor sleep is linked to obesity, heart disease, and cognitive decline. Here is what the research says and how to genuinely improve your sleep tonight.',content:'<h2>Why We Need Sleep</h2><p>Sleep is not passive downtime. During sleep, your brain consolidates memories, flushes out toxic proteins linked to Alzheimer\'s disease, and your body repairs tissues and synthesises hormones. It is one of the most active and vital processes in human biology.</p><h2>What Happens Without Enough Sleep</h2><ul><li>40% increased risk of developing obesity</li><li>Doubled risk of cardiovascular disease</li><li>Impaired glucose metabolism (increased diabetes risk)</li><li>Significantly reduced immune function</li><li>Accelerated cognitive decline with age</li></ul><h2>Practical Sleep Hygiene Tips</h2><h3>Keep a Consistent Schedule</h3><p>Going to bed and waking at the same time every day — including weekends — is the single most powerful thing you can do for sleep quality.</p><h3>Manage Light Exposure</h3><p>Blue light from screens suppresses melatonin production. Stop screen use 60–90 minutes before bed, or use night mode settings.</p><h3>Watch Caffeine and Alcohol</h3><p>Caffeine has a half-life of 5–7 hours. Alcohol disrupts REM sleep significantly, even if it initially makes you feel drowsy.</p>',author:'Wellness Team',date:'2026-05-14',readTime:'6 min read',hasAffiliate:false,affiliateDisclaimer:'',published:true},
+  {id:'d6',title:'Vaccination Schedule for Children: What Every Parent Must Know',category:'Child Health',emoji:'👶',bg:'#FCE4EC',excerpt:'A comprehensive breakdown of the recommended immunisation schedule from birth through adolescence, with answers to common parent concerns.',content:'<h2>Why Vaccination Matters</h2><p>Vaccines are one of the greatest achievements of modern medicine. They have eradicated smallpox, nearly eliminated polio, and prevent millions of deaths annually. The vaccination schedule provides timely protection during the most vulnerable developmental years.</p><h2>Key Vaccines in the First Year</h2><ul><li><strong>Birth:</strong> BCG (tuberculosis), Hepatitis B (first dose)</li><li><strong>6 weeks:</strong> Pentavalent (DPT + Hib + HepB), Oral Polio, Pneumococcal</li><li><strong>10 weeks:</strong> Second doses</li><li><strong>14 weeks:</strong> Third doses + Rotavirus</li><li><strong>9 months:</strong> Measles, Yellow Fever (endemic areas)</li></ul><h3>Are multiple vaccines at once safe?</h3><p>Yes. Children\'s immune systems handle thousands of antigens daily. Combination vaccines reduce the number of injections while maintaining full efficacy.</p><h3>Can vaccines cause autism?</h3><p>No. This claim originated from a fully retracted fraudulent study. Decades of research involving millions of children across multiple countries have found absolutely no link.</p><blockquote>Choosing not to vaccinate does not just put your child at risk — it puts every unvaccinated child in your community at risk too.</blockquote>',author:'Paediatrics Team',date:'2026-05-10',readTime:'7 min read',hasAffiliate:false,affiliateDisclaimer:'',published:true}
+];
+
+/* ══════════════════════════════════════════
+   DATA LAYER
+══════════════════════════════════════════ */
+const DB = {
+  _deleted(){ return JSON.parse(localStorage.getItem('hlh_del')||'[]') },
+  getAll(pubOnly=true){
+    const stored = JSON.parse(localStorage.getItem('hlh_arts')||'[]');
+    const del = this._deleted();
+    const sIds = stored.map(a=>a.id);
+    const defs = DEFAULT_ARTICLES.filter(a=>!sIds.includes(a.id)&&!del.includes(a.id));
+    let all = [...defs,...stored].filter(a=>!del.includes(a.id));
+    if(pubOnly) all = all.filter(a=>a.published);
+    return all.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  },
+  getById(id){ return this.getAll(false).find(a=>a.id===id) },
+  save(article){
+    const s = JSON.parse(localStorage.getItem('hlh_arts')||'[]');
+    const i = s.findIndex(a=>a.id===article.id);
+    if(i>=0) s[i]=article; else s.push(article);
+    localStorage.setItem('hlh_arts',JSON.stringify(s));
+  },
+  del(id){
+    const s = JSON.parse(localStorage.getItem('hlh_arts')||'[]').filter(a=>a.id!==id);
+    localStorage.setItem('hlh_arts',JSON.stringify(s));
+    const d = this._deleted(); if(!d.includes(id)){d.push(id);localStorage.setItem('hlh_del',JSON.stringify(d));}
+  },
+  getComms(aid=null){
+    const all = JSON.parse(localStorage.getItem('hlh_comms')||'[]');
+    return aid ? all.filter(c=>c.aid===aid) : all;
+  },
+  addComm(c){ const a=this.getComms(); a.push(c); localStorage.setItem('hlh_comms',JSON.stringify(a)); },
+  updComm(id,u){ const a=this.getComms().map(c=>c.id===id?{...c,...u}:c); localStorage.setItem('hlh_comms',JSON.stringify(a)); },
+  delComm(id){ const a=this.getComms().filter(c=>c.id!==id); localStorage.setItem('hlh_comms',JSON.stringify(a)); },
+  getSettings(){
+    const def={password:'HealthHub@2024',siteName:'Healthy Living Hub',tagline:'Empowering Healthier Lives Through Trusted Information',adminName:'Israel',defaultDisc:'This article contains affiliate links. If you click and make a purchase, I may earn a small commission at no extra cost to you. I only recommend products I genuinely believe in and that align with our mission of improving health and wellbeing. All opinions are my own.'};
+    return {...def,...JSON.parse(localStorage.getItem('hlh_settings')||'{}')};
+  },
+  saveSettings(s){ localStorage.setItem('hlh_settings',JSON.stringify(s)); },
+  isLoggedIn(){ return sessionStorage.getItem('hlh_adm')==='true'; },
+  login(){ sessionStorage.setItem('hlh_adm','true'); },
+  logout(){ sessionStorage.removeItem('hlh_adm'); }
+};
+
+/* ══════════════════════════════════════════
+   CATEGORY META
+══════════════════════════════════════════ */
+const CATS = {
+  'Nutrition':{'icon':'🥦','bg':'#E8F5E9','tag':'tag-green'},
+  'Fitness':{'icon':'🏃','bg':'#E3F0FC','tag':'tag-blue'},
+  'Mental Health':{'icon':'🧠','bg':'#E0F2F1','tag':'tag-teal'},
+  'Disease Prevention':{'icon':'🛡️','bg':'#FCE4EC','tag':'tag-blue'},
+  'Women Health':{'icon':'👩','bg':'#FFF8E1','tag':'tag-warn'},
+  'Men Health':{'icon':'👨','bg':'#E8F5E9','tag':'tag-green'},
+  'Child Health':{'icon':'👶','bg':'#E3F0FC','tag':'tag-blue'},
+  'Healthy Aging':{'icon':'🧓','bg':'#F3E5F5','tag':'tag-teal'},
+  'Radiology':{'icon':'🩻','bg':'#FFF8E1','tag':'tag-teal'},
+  'Public Health':{'icon':'🌍','bg':'#FFF3E0','tag':'tag-warn'},
+  'First Aid':{'icon':'🩹','bg':'#FCE4EC','tag':'tag-blue'},
+  'Lifestyle':{'icon':'🌿','bg':'#E8F5E9','tag':'tag-green'},
+  'Community Health':{'icon':'🤝','bg':'#E0F2F1','tag':'tag-teal'}
+};
+
+/* ══════════════════════════════════════════
+   ROUTING
+══════════════════════════════════════════ */
+let curArtId = null;
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p = document.getElementById(id);
+  if(p) p.classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){ renderBlog(); showPage('page-blog'); }
+function goAdmin(){ DB.isLoggedIn() ? openAdmin() : showPage('page-login'); }
+function openArt(id){ curArtId=id; renderArt(id); showPage('page-article'); }
+
+/* ══════════════════════════════════════════
+   BLOG RENDERER
+══════════════════════════════════════════ */
+function renderBlog(){
+  const arts = DB.getAll(true);
+  // Hero featured
+  if(arts.length>0){
+    const f=arts[0];
+    const el=document.getElementById('heroTitle'), ex=document.getElementById('heroExc'), em=document.getElementById('heroEmoji');
+    if(el) el.textContent=f.title;
+    if(ex) ex.textContent=f.excerpt.substring(0,95)+'…';
+    if(em) em.textContent=f.emoji||'🫀';
+  }
+  const sv=document.getElementById('statTotal');
+  if(sv) sv.innerHTML=arts.length+'<span>+</span>';
+
+  // Categories
+  const cg=document.getElementById('catsGrid');
+  if(cg){
+    const counts={};
+    arts.forEach(a=>{ counts[a.category]=(counts[a.category]||0)+1; });
+    cg.innerHTML=Object.keys(CATS).map(cat=>{
+      const m=CATS[cat], n=counts[cat]||0;
+      return `<div class="bcat" onclick="filterCat('${cat}')"><div class="bcat__icon" style="background:${m.bg}">${m.icon}</div><div class="bcat__name">${cat}</div><div class="bcat__count">${n} article${n!==1?'s':''}</div></div>`;
+    }).join('');
+  }
+  renderGrid(arts);
+}
+
+function renderGrid(arts){
+  const grid=document.getElementById('artsGrid'), noArts=document.getElementById('noArts');
+  if(!grid) return;
+  if(arts.length===0){ grid.innerHTML=''; noArts&&noArts.classList.remove('hidden'); return; }
+  noArts&&noArts.classList.add('hidden');
+  grid.innerHTML=arts.map(a=>{
+    const m=CATS[a.category]||{icon:'📄',bg:'#F1F5F9',tag:'tag-blue'};
+    return `<div class="bcard" onclick="openArt('${a.id}')">
+      <div class="bcard__img" style="background:${a.bg||m.bg}">${a.emoji||m.icon}</div>
+      <div class="bcard__body">
+        <span class="tag ${m.tag}">${a.category}</span>
+        <div class="bcard__title">${a.title}</div>
+        <p class="bcard__exc">${a.excerpt.substring(0,110)}${a.excerpt.length>110?'…':''}</p>
+        ${a.hasAffiliate?'<div class="bcard__aff">🔗 Contains affiliate links</div>':''}
+        <div class="bcard__meta"><span>✍️ ${a.author||'Health Team'}</span><span>${a.readTime||'5 min read'}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat){
+  showPage('page-blog');
+  const eye=document.getElementById('artsEye'), tit=document.getElementById('artsTitle');
+  const arts=DB.getAll(true);
+  if(cat==='all'){
+    if(eye) eye.textContent='Latest Articles';
+    if(tit) tit.innerHTML='Recent <span>Health Articles</span>';
+    renderGrid(arts);
+  } else {
+    if(eye) eye.textContent=cat;
+    if(tit) tit.innerHTML=`${cat} <span>Articles</span>`;
+    renderGrid(arts.filter(a=>a.category===cat));
+  }
+  document.getElementById('bmobile')?.classList.remove('open');
+  setTimeout(()=>document.getElementById('sec-arts')?.scrollIntoView({behavior:'smooth'}),100);
+}
+
+function searchArts(q){
+  const arts=DB.getAll(true);
+  if(!q.trim()){ renderGrid(arts); return; }
+  const lq=q.toLowerCase();
+  renderGrid(arts.filter(a=>a.title.toLowerCase().includes(lq)||a.category.toLowerCase().includes(lq)||a.excerpt.toLowerCase().includes(lq)));
+}
+
+/* ══════════════════════════════════════════
+   SINGLE ARTICLE
+══════════════════════════════════════════ */
+function renderArt(id){
+  const art=DB.getById(id);
+  if(!art){ goHome(); return; }
+  const m=CATS[art.category]||{bg:'#E3F0FC',tag:'tag-blue'};
+  // Hero
+  const hero=document.getElementById('artHero');
+  if(hero){ hero.style.background=`linear-gradient(135deg,${art.bg||m.bg},#ffffff)`; hero.innerHTML=`<span style="font-size:5rem;position:relative;z-index:1;">${art.emoji||'📄'}</span>`; }
+  // Affiliate disclaimer
+  const disc=document.getElementById('artDisc'), discTxt=document.getElementById('artDiscText');
+  if(art.hasAffiliate&&art.affiliateDisclaimer){
+    discTxt.innerHTML=`<strong>Affiliate Disclosure:</strong> ${art.affiliateDisclaimer}`;
+    disc.classList.remove('hidden');
+  } else { disc.classList.add('hidden'); }
+  // Meta
+  const meta=document.getElementById('artMeta');
+  if(meta) meta.innerHTML=`<span class="tag ${m.tag}">${art.category}</span><span class="bsingle__sep"></span><span>✍️ ${art.author||'Health Team'}</span><span class="bsingle__sep"></span><span>${fmtDate(art.date)}</span><span class="bsingle__sep"></span><span>${art.readTime||'5 min read'}</span>`;
+  // Content
+  const t=document.getElementById('artTitle'), e=document.getElementById('artExc'), c=document.getElementById('artContent');
+  if(t) t.textContent=art.title;
+  if(e) e.textContent=art.excerpt;
+  if(c) c.innerHTML=art.content;
+  document.title=art.title+' | Healthy Living Hub';
+  renderComments(id);
+}
+
+/* ══════════════════════════════════════════
+   COMMENTS (PUBLIC)
+══════════════════════════════════════════ */
+function renderComments(aid){
+  const approved=DB.getComms(aid).filter(c=>c.approved);
+  const cnt=document.getElementById('commCount'), list=document.getElementById('commList');
+  if(cnt) cnt.textContent=`(${approved.length})`;
+  if(!list) return;
+  if(approved.length===0){
+    list.innerHTML='<p style="color:var(--muted);font-size:.875rem;margin-bottom:20px;">No comments yet. Be the first to share your thoughts!</p>';
+    return;
+  }
+  list.innerHTML=approved.map(c=>`
+    <div class="bcomment">
+      <div class="bcomment__av">${c.name.charAt(0).toUpperCase()}</div>
+      <div class="bcomment__box">
+        <div><span class="bcomment__name">${c.name}</span><span class="bcomment__date">${fmtDate(c.date)}</span></div>
+        <div class="bcomment__text">${c.text}</div>
+      </div>
+    </div>`).join('');
+}
+
+function submitComment(){
+  const name=document.getElementById('cName')?.value.trim();
+  const text=document.getElementById('cText')?.value.trim();
+  if(!name||!text){ toast('Please fill in your name and comment.','error'); return; }
+  DB.addComm({id:'c'+Date.now(),aid:curArtId,name,email:document.getElementById('cEmail')?.value.trim()||'',text,date:new Date().toISOString().split('T')[0],approved:false});
+  document.getElementById('cName').value='';
+  document.getElementById('cEmail').value='';
+  document.getElementById('cText').value='';
+  toast('✅ Comment submitted! It will appear after review.','success');
+}
+
+/* ══════════════════════════════════════════
+   ADMIN AUTH
+══════════════════════════════════════════ */
+function doLogin(){
+  const pwd=document.getElementById('loginPwd')?.value;
+  const err=document.getElementById('loginErr');
+  if(pwd===DB.getSettings().password){ DB.login(); document.getElementById('loginPwd').value=''; err.style.display='none'; openAdmin(); }
+  else { err.style.display='block'; }
+}
+function doLogout(){ DB.logout(); goHome(); toast('Logged out.','info'); }
+function openAdmin(){
+  showPage('page-admin');
+  const s=DB.getSettings();
+  const n=document.getElementById('aAdminName'), av=document.getElementById('aAvatar');
+  if(n) n.textContent=s.adminName||'Admin';
+  if(av) av.textContent=(s.adminName||'A').charAt(0).toUpperCase();
+  admTab('dashboard');
+}
+
+/* ══════════════════════════════════════════
+   ADMIN TABS
+══════════════════════════════════════════ */
+function admTab(tab){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.anav__item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('tab-'+tab)?.classList.add('active');
+  document.getElementById('nav-'+tab)?.classList.add('active');
+  const titles={dashboard:'Dashboard',posts:'All Posts','new-post':'New Post',comments:'Comment Moderation',settings:'Settings'};
+  const tt=document.getElementById('aTopTitle'); if(tt) tt.textContent=titles[tab]||'';
+  document.getElementById('admSide')?.classList.remove('open');
+  if(tab==='dashboard') renderDash();
+  else if(tab==='posts') renderPosts();
+  else if(tab==='new-post') clearEditor();
+  else if(tab==='comments') renderCommAdmin();
+  else if(tab==='settings') loadSettings();
+}
+
+/* ══════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════ */
+function renderDash(){
+  const arts=DB.getAll(false);
+  const pub=arts.filter(a=>a.published), drafts=arts.filter(a=>!a.published);
+  const allC=DB.getComms(), pend=allC.filter(c=>!c.approved);
+  const stats=document.getElementById('admStats');
+  if(stats) stats.innerHTML=`
+    <div class="astat"><div class="astat__icon" style="background:rgba(30,136,229,.2)">📄</div><div class="astat__val">${pub.length}</div><div class="astat__lbl">Published Posts</div></div>
+    <div class="astat"><div class="astat__icon" style="background:rgba(148,163,184,.1)">📝</div><div class="astat__val">${drafts.length}</div><div class="astat__lbl">Drafts</div></div>
+    <div class="astat"><div class="astat__icon" style="background:rgba(67,160,71,.2)">💬</div><div class="astat__val">${allC.filter(c=>c.approved).length}</div><div class="astat__lbl">Approved Comments</div></div>
+    <div class="astat"><div class="astat__icon" style="background:rgba(239,68,68,.15)">⏳</div><div class="astat__val">${pend.length}</div><div class="astat__lbl">Pending Review</div></div>`;
+  const recEl=document.getElementById('recentPosts');
+  if(recEl) recEl.innerHTML = pub.slice(0,5).map(a=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--adm-border);">
+      <span style="font-size:1.4rem">${a.emoji||'📄'}</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:.82rem;font-weight:500;color:var(--adm-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title}</div>
+        <div style="font-size:.72rem;color:var(--adm-muted);">${a.category} · ${fmtDate(a.date)}</div>
+      </div>
+      <button class="abtn abtn-edit" onclick="editPost('${a.id}')">Edit</button>
+    </div>`).join('')||'<p style="font-size:.82rem;color:var(--adm-muted);">No posts yet.</p>';
+  const pendEl=document.getElementById('pendComms'), pcEl=document.getElementById('pendCount');
+  if(pcEl) pcEl.textContent=pend.length>0?`(${pend.length} pending)`:'';
+  if(pendEl) pendEl.innerHTML = pend.slice(0,4).map(c=>`
+    <div style="padding:10px 0;border-bottom:1px solid var(--adm-border);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:.82rem;font-weight:500;color:var(--adm-text);">${c.name}</span>
+        <span style="font-size:.72rem;color:var(--adm-muted);">${fmtDate(c.date)}</span>
+      </div>
+      <div style="font-size:.78rem;color:var(--adm-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.text}</div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button class="abtn abtn-pub" onclick="approveComm('${c.id}')">✓ Approve</button>
+        <button class="abtn abtn-del" onclick="delComm('${c.id}')">✕ Delete</button>
+      </div>
+    </div>`).join('')||'<p style="font-size:.82rem;color:var(--adm-muted);">No pending comments.</p>';
+  // Badge
+  const badge=document.getElementById('commBadge');
+  if(badge){ if(pend.length>0){badge.textContent=pend.length;badge.classList.remove('hidden');}else badge.classList.add('hidden'); }
+}
+
+/* ══════════════════════════════════════════
+   POSTS MANAGEMENT
+══════════════════════════════════════════ */
+function renderPosts(){
+  const arts=DB.getAll(false);
+  const tbody=document.getElementById('postsBody');
+  if(!tbody) return;
+  if(arts.length===0){ tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--adm-muted);">No posts yet. <button class="abtn abtn-pub" onclick="admTab('new-post')" style="margin-left:8px;">Create your first post →</button></td></tr>`; return; }
+  tbody.innerHTML=arts.map(a=>`
+    <tr>
+      <td><div class="pt">${a.emoji||'📄'} ${a.title}</div><div class="pc">${a.category}</div></td>
+      <td style="color:var(--adm-muted);font-size:.8rem;">${a.category}</td>
+      <td style="color:var(--adm-muted);font-size:.8rem;">${fmtDate(a.date)}</td>
+      <td><span class="pstat ${a.published?'pstat-pub':'pstat-draft'}">${a.published?'Published':'Draft'}</span></td>
+      <td style="font-size:.75rem;color:${a.hasAffiliate?'#86EFAC':'var(--adm-muted)'};">${a.hasAffiliate?'🔗 Yes':'No'}</td>
+      <td><div class="acts">
+        <button class="abtn abtn-edit" onclick="editPost('${a.id}')">✏️ Edit</button>
+        <button class="abtn abtn-pub" onclick="togglePub('${a.id}')">${a.published?'📤 Unpublish':'✅ Publish'}</button>
+        <button class="abtn abtn-del" onclick="delPost('${a.id}')">🗑️</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function clearEditor(){
+  const et=document.getElementById('edTitle'); if(et) et.textContent='Create New Post';
+  document.getElementById('editId').value='';
+  ['pTitle','pExc','pContent','pAuthor','pRead'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  document.getElementById('pCat').value='';
+  document.getElementById('pEmoji').value='🫀';
+  document.getElementById('pAff').checked=false;
+  document.getElementById('affBox').classList.add('hidden');
+  document.getElementById('pAffText').value=DB.getSettings().defaultDisc||'';
+  document.getElementById('pPub').checked=true;
+}
+
+function editPost(id){
+  const a=DB.getById(id); if(!a) return;
+  admTab('new-post');
+  const et=document.getElementById('edTitle'); if(et) et.textContent='Edit Post';
+  document.getElementById('editId').value=id;
+  document.getElementById('pTitle').value=a.title;
+  document.getElementById('pCat').value=a.category;
+  document.getElementById('pEmoji').value=a.emoji||'🫀';
+  document.getElementById('pAuthor').value=a.author||'';
+  document.getElementById('pRead').value=a.readTime||'';
+  document.getElementById('pExc').value=a.excerpt;
+  document.getElementById('pContent').value=a.content;
+  document.getElementById('pAff').checked=a.hasAffiliate;
+  document.getElementById('pAffText').value=a.affiliateDisclaimer||DB.getSettings().defaultDisc||'';
+  if(a.hasAffiliate) document.getElementById('affBox').classList.remove('hidden');
+  document.getElementById('pPub').checked=a.published;
+}
+
+function savePost(){
+  const title=document.getElementById('pTitle')?.value.trim();
+  const cat=document.getElementById('pCat')?.value;
+  const exc=document.getElementById('pExc')?.value.trim();
+  const cont=document.getElementById('pContent')?.value.trim();
+  if(!title||!cat||!exc||!cont){ toast('Please fill in Title, Category, Excerpt, and Content.','error'); return; }
+  const eid=document.getElementById('editId')?.value;
+  const hasAff=document.getElementById('pAff')?.checked;
+  const m=CATS[cat]||{bg:'#E3F0FC'};
+  const art={
+    id:eid||'p'+Date.now(),title,category:cat,
+    emoji:document.getElementById('pEmoji')?.value||'📄',
+    bg:m.bg, excerpt:exc, content:cont,
+    author:document.getElementById('pAuthor')?.value.trim()||'Health Team',
+    readTime:document.getElementById('pRead')?.value.trim()||'5 min read',
+    date:new Date().toISOString().split('T')[0],
+    hasAffiliate:hasAff,
+    affiliateDisclaimer:hasAff?(document.getElementById('pAffText')?.value.trim()||''):'',
+    published:document.getElementById('pPub')?.checked
+  };
+  DB.save(art);
+  toast(eid?'✅ Post updated!':'✅ Post published!','success');
+  admTab('posts');
+}
+
+function togglePub(id){
+  const a=DB.getById(id); if(!a) return;
+  a.published=!a.published; DB.save(a);
+  toast(a.published?'✅ Post published!':'📤 Moved to drafts.','success');
+  renderPosts();
+}
+
+function delPost(id){
+  if(!confirm('Delete this post permanently?')) return;
+  DB.del(id); toast('🗑️ Post deleted.','info'); renderPosts();
+}
+
+/* ══════════════════════════════════════════
+   EDITOR TOOLBAR
+══════════════════════════════════════════ */
+function ins(type){
+  const ta=document.getElementById('pContent'); if(!ta) return;
+  const s=ta.selectionStart, e=ta.selectionEnd, sel=ta.value.substring(s,e);
+  let b='',af='';
+  if(type==='bold')      { b='<strong>'; af='</strong>'; }
+  else if(type==='italic'){ b='<em>'; af='</em>'; }
+  else if(type==='h2')   { b='<h2>'; af='</h2>'; }
+  else if(type==='h3')   { b='<h3>'; af='</h3>'; }
+  else if(type==='p')    { b='<p>'; af='</p>'; }
+  else if(type==='ul')   { b='<ul>\n  <li>'; af='</li>\n  <li>Add more items</li>\n</ul>'; }
+  else if(type==='bq')   { b='<blockquote>'; af='</blockquote>'; }
+  else if(type==='link') {
+    const url=prompt('Enter URL:'); if(!url) return;
+    b=`<a href="${url}" target="_blank" rel="noopener">`; af='</a>';
+  }
+  else if(type==='aff')  {
+    const url=prompt('Enter affiliate URL:'); if(!url) return;
+    b=`<a href="${url}" class="affiliate-link" target="_blank" rel="noopener sponsored">`; af='</a>';
+  }
+  const txt=ta.value.substring(0,s)+b+(sel||'Your text here')+af+ta.value.substring(e);
+  ta.value=txt; ta.focus();
+  ta.selectionStart=s+b.length; ta.selectionEnd=s+b.length+(sel||'Your text here').length;
+}
+
+function toggleAffBox(){
+  const checked=document.getElementById('pAff')?.checked;
+  const box=document.getElementById('affBox');
+  if(!box) return;
+  if(checked){
+    box.classList.remove('hidden');
+    const ta=document.getElementById('pAffText');
+    if(ta&&!ta.value) ta.value=DB.getSettings().defaultDisc||'';
+  } else { box.classList.add('hidden'); }
+}
+
+/* ══════════════════════════════════════════
+   COMMENTS ADMIN
+══════════════════════════════════════════ */
+function renderCommAdmin(){
+  const all=DB.getComms();
+  const con=document.getElementById('commAdmin'), nm=document.getElementById('noCommsMsg');
+  if(!con) return;
+  if(all.length===0){ con.innerHTML=''; nm&&(nm.style.display='block'); return; }
+  nm&&(nm.style.display='none');
+  const getTitle=id=>{ const a=DB.getById(id); return a?a.title.substring(0,45)+'…':'Unknown article'; };
+  con.innerHTML=all.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(c=>`
+    <div class="acomrow">
+      <div class="acomrow__hdr">
+        <div>
+          <span class="acomrow__name">${c.name}</span>
+          ${c.email?`<span class="acomrow__info"> · ${c.email}</span>`:''}
+          <span class="acomrow__info"> · ${fmtDate(c.date)}</span>
+        </div>
+        <span class="pstat ${c.approved?'pstat-pub':'pstat-draft'}">${c.approved?'Approved':'Pending'}</span>
+      </div>
+      <div class="acomrow__info" style="margin-bottom:8px;">On: ${getTitle(c.aid)}</div>
+      <div class="acomrow__text">${c.text}</div>
+      <div style="display:flex;gap:8px;">
+        ${!c.approved?`<button class="abtn abtn-pub" onclick="approveComm('${c.id}')">✓ Approve</button>`:`<button class="abtn abtn-edit" onclick="unApproveComm('${c.id}')">↩ Unapprove</button>`}
+        <button class="abtn abtn-del" onclick="delComm('${c.id}')">🗑️ Delete</button>
+      </div>
+    </div>`).join('');
+  const pend=all.filter(c=>!c.approved);
+  const badge=document.getElementById('commBadge');
+  if(badge){ if(pend.length>0){badge.textContent=pend.length;badge.classList.remove('hidden');}else badge.classList.add('hidden'); }
+}
+
+function approveComm(id){ DB.updComm(id,{approved:true}); renderCommAdmin(); renderDash(); toast('✅ Comment approved.','success'); }
+function unApproveComm(id){ DB.updComm(id,{approved:false}); renderCommAdmin(); toast('Comment unapproved.','info'); }
+function delComm(id){ DB.delComm(id); renderCommAdmin(); renderDash(); toast('🗑️ Comment deleted.','info'); }
+function approveAll(){ DB.getComms().filter(c=>!c.approved).forEach(c=>DB.updComm(c.id,{approved:true})); renderCommAdmin(); renderDash(); toast('✅ All comments approved.','success'); }
+function deleteAll(){ if(!confirm('Delete all comments?')) return; DB.getComms().forEach(c=>DB.delComm(c.id)); renderCommAdmin(); renderDash(); toast('🗑️ All comments deleted.','info'); }
+
+/* ══════════════════════════════════════════
+   SETTINGS
+══════════════════════════════════════════ */
+function loadSettings(){
+  const s=DB.getSettings();
+  const f={sSiteName:s.siteName,sTagline:s.tagline,sAdminName:s.adminName,sDisc:s.defaultDisc};
+  Object.entries(f).forEach(([id,v])=>{ const e=document.getElementById(id); if(e) e.value=v||''; });
+}
+function saveSettings(){
+  const s=DB.getSettings();
+  s.siteName=document.getElementById('sSiteName')?.value.trim()||s.siteName;
+  s.tagline=document.getElementById('sTagline')?.value.trim()||s.tagline;
+  s.adminName=document.getElementById('sAdminName')?.value.trim()||s.adminName;
+  s.defaultDisc=document.getElementById('sDisc')?.value.trim()||s.defaultDisc;
+  DB.saveSettings(s); toast('✅ Settings saved!','success');
+}
+function changePwd(){
+  const curr=document.getElementById('sCurrPwd')?.value;
+  const np=document.getElementById('sNewPwd')?.value;
+  const cf=document.getElementById('sConfPwd')?.value;
+  const s=DB.getSettings();
+  if(curr!==s.password){ toast('Current password is incorrect.','error'); return; }
+  if(!np||np.length<6){ toast('New password must be at least 6 characters.','error'); return; }
+  if(np!==cf){ toast('Passwords do not match.','error'); return; }
+  s.password=np; DB.saveSettings(s);
+  ['sCurrPwd','sNewPwd','sConfPwd'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  toast('✅ Password updated successfully!','success');
+}
+function resetSite(){
+  if(!confirm('This will delete all your custom articles and comments. The 6 default articles will be restored. Are you sure?')) return;
+  ['hlh_arts','hlh_comms','hlh_del'].forEach(k=>localStorage.removeItem(k));
+  toast('Site content has been reset.','info'); admTab('dashboard');
+}
+
+/* ══════════════════════════════════════════
+   EXPORT SITE
+══════════════════════════════════════════ */
+function exportSite(){
+  toast('⏳ Preparing your site download…','info');
+  const all=DB.getAll(false);
+  const inject=`<script>window._EXPORTED_ARTICLES=${JSON.stringify(all)};<\/script>`;
+  setTimeout(()=>{
+    let html=document.documentElement.outerHTML;
+    html=html.replace(/<script>window\._EXPORTED_ARTICLES[\s\S]*?<\/script>/g,'');
+    html=html.replace('</head>',inject+'\n</head>');
+    html=html.replace(/class="page active"/g,'class="page"');
+    html=html.replace(/class="bmobile open"/g,'class="bmobile"');
+    html=html.replace(/class="aside open"/g,'class="aside"');
+    html='<!DOCTYPE html>\n'+html.replace(/^<!DOCTYPE[^>]*>\n?/i,'');
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='index.html'; a.click();
+    URL.revokeObjectURL(a.href);
+    toast('✅ Downloaded! Push index.html to GitHub to go live.','success');
+  },600);
+}
+
+/* ══════════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════════ */
+function subNL(){
+  const inp=document.getElementById('nlEmail');
+  const btn=document.querySelector('.bnl__btn');
+  if(!inp?.value||!inp.value.includes('@')){ inp.style.outline='2px solid #F59E0B'; setTimeout(()=>inp.style.outline='',2000); return; }
+  btn.textContent='✓ Subscribed!'; btn.style.background='#43A047';
+  inp.value='';
+  setTimeout(()=>{ btn.textContent='Subscribe Free'; btn.style.background=''; },3000);
+}
+
+/* ══════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════ */
+function fmtDate(d){
+  if(!d) return '';
+  return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+let _toastT;
+function toast(msg,type='info'){
+  const t=document.getElementById('toast'); if(!t) return;
+  t.textContent=msg; t.className=`toast toast-${type} show`;
+  clearTimeout(_toastT); _toastT=setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  // Blog hamburger
+  document.getElementById('bhamBtn')?.addEventListener('click',()=>document.getElementById('bmobile')?.classList.toggle('open'));
+  // Admin hamburger
+  document.getElementById('ahamBtn')?.addEventListener('click',()=>document.getElementById('admSide')?.classList.toggle('open'));
+  // Navbar scroll + back to top
+  window.addEventListener('scroll',()=>{
+    document.getElementById('bnav')?.classList.toggle('scrolled',scrollY>20);
+    document.getElementById('backTop')?.classList.toggle('on',scrollY>400);
+  });
+  // Login on Enter
+  document.getElementById('loginPwd')?.addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+  // Initial render
+  renderBlog(); showPage('page-blog');
+  // Hash routing
+  if(window.location.hash==='#admin') goAdmin();
+  window.addEventListener('hashchange',()=>{ if(window.location.hash==='#admin') goAdmin(); });
+});
+</script>
+</body>
+</html>
