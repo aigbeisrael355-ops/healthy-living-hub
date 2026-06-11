@@ -986,8 +986,8 @@ function showPage(id){
   window.scrollTo(0,0);
 }
 function goHome(){ renderBlog(); showPage('page-blog'); }
-function goAdmin(){ DB.isLoggedIn() ? openAdmin() : showPage('page-login'); }
-function openArt(id){ curArtId=id; renderArt(id); showPage('page-article'); }
+
+const ADMIN_KEY='hlh-israel-2026';function goAdmin(){const key=prompt('Enter access key:');if(key===null)return;if(key!==ADMIN_KEY){toast('Access denied.','error');return;}DB.isLoggedIn()?openAdmin():showPage('page-login');}function openArt(id){ curArtId=id; renderArt(id); showPage('page-article'); }
 
 /* ══════════════════════════════════════════
    BLOG RENDERER
