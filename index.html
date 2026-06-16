@@ -946,7 +946,7 @@ const DB = {
   updComm(id,u){ const a=this.getComms().map(c=>c.id===id?{...c,...u}:c); localStorage.setItem('hlh_comms',JSON.stringify(a)); },
   delComm(id){ const a=this.getComms().filter(c=>c.id!==id); localStorage.setItem('hlh_comms',JSON.stringify(a)); },
   getSettings(){
-    const def={password:'Israel@2026',siteName:'Healthy Living Hub',tagline:'Empowering Healthier Lives Through Trusted Information',adminName:'Israel',defaultDisc:'This article contains affiliate links. If you click and make a purchase, I may earn a small commission at no extra cost to you. I only recommend products I genuinely believe in and that align with our mission of improving health and wellbeing. All opinions are my own.'};
+    const def={password:'HealthHub@2024',siteName:'Healthy Living Hub',tagline:'Empowering Healthier Lives Through Trusted Information',adminName:'Israel',defaultDisc:'This article contains affiliate links. If you click and make a purchase, I may earn a small commission at no extra cost to you. I only recommend products I genuinely believe in and that align with our mission of improving health and wellbeing. All opinions are my own.'};
     return {...def,...JSON.parse(localStorage.getItem('hlh_settings')||'{}')};
   },
   saveSettings(s){ localStorage.setItem('hlh_settings',JSON.stringify(s)); },
@@ -986,8 +986,8 @@ function showPage(id){
   window.scrollTo(0,0);
 }
 function goHome(){ renderBlog(); showPage('page-blog'); }
-
-const ADMIN_KEY='hlh-israel-2026';function goAdmin(){const key=prompt('Enter access key:');if(key===null)return;if(key!==ADMIN_KEY){toast('Access denied.','error');return;}DB.isLoggedIn()?openAdmin():showPage('page-login');}function openArt(id){ curArtId=id; renderArt(id); showPage('page-article'); }
+function goAdmin(){ DB.isLoggedIn() ? openAdmin() : showPage('page-login'); }
+function openArt(id){ curArtId=id; renderArt(id); showPage('page-article'); }
 
 /* ══════════════════════════════════════════
    BLOG RENDERER
